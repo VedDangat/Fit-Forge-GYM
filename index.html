@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitForge Gym - Ultimate Fitness Experience</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">FITFORGE</div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Particles Container -->
+    <div id="particles-js"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showMainPage()">FITFORGE</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="showMainPage()">Home</a></li>
+                <li><a href="#features" onclick="showMainPage()">Features</a></li>
+                <li><a href="#plans" onclick="showMainPage()">Plans</a></li>
+                <li><a href="#classes" onclick="showMainPage()">Classes</a></li>
+                <li><a href="#progress" onclick="showMainPage()">Progress</a></li>
+                <li><a href="#contact" onclick="showMainPage()">Contact</a></li>
+                <li><button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Workout Timer -->
+    <div class="workout-timer" id="workoutTimer">
+        <h3 style="color: var(--primary-green); text-align: center; margin-bottom: 1rem;">
+            <i class="fas fa-stopwatch"></i> Workout Timer
+        </h3>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+        <div class="timer-controls">
+            <button class="timer-btn start" onclick="startTimer()">Start</button>
+            <button class="timer-btn reset" onclick="resetTimer()">Reset</button>
+        </div>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <div class="fab" onclick="toggleTimer()">
+            <i class="fas fa-stopwatch"></i>
+            <span class="fab-label">Workout Timer</span>
+        </div>
+        <div class="fab" onclick="calculateBMI()">
+            <i class="fas fa-weight"></i>
+            <span class="fab-label">BMI Calculator</span>
+        </div>
+        <div class="fab" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+            <span class="fab-label">Back to Top</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>REDEFINE YOUR LIMITS</h1>
+                <div class="typing-text" id="typingText"></div>
+                <p>Experience the future of fitness with cutting-edge technology, AI-powered training, and immersive workout environments.</p>
+                <a href="#plans" class="cta-button">START YOUR JOURNEY NOW</a>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="1500">0</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">Expert Trainers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="200">0</div>
+                        <div class="stat-label">Modern Equipment</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="365">0</div>
+                        <div class="stat-label">Days Open</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" style="background: var(--gradient-bg);">
+            <div class="container">
+                <h2 class="section-title">PREMIUM FEATURES</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showFeaturePage('equipment')">
+                        <div class="feature-badge">NEW</div>
+                        <div class="feature-icon"><i class="fas fa-dumbbell"></i></div>
+                        <h3>AI-Powered Equipment</h3>
+                        <p>Smart machines that adapt to your strength levels and optimize your workout in real-time.</p>
+                    </div>
+                    <div class="feature-card" onclick="showFeaturePage('trainers')">
+                        <div class="feature-badge">HOT</div>
+                        <div class="feature-icon"><i class="fas fa-vr-cardboard"></i></div>
+                        <h3>VR Fitness Zones</h3>
+                        <p>Immersive virtual reality workouts that transport you to exotic locations and challenges.</p>
+                    </div>
+                    <div class="feature-card" onclick="showFeaturePage('app')">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Neural Training</h3>
+                        <p>Brain-computer interface technology to optimize focus and performance during workouts.</p>
+                    </div>
+                    <div class="feature-card" onclick="showFeaturePage('recovery')">
+                        <div class="feature-icon"><i class="fas fa-atom"></i></div>
+                        <h3>Cryotherapy Chambers</h3>
+                        <p>Advanced -150°C cryotherapy for rapid muscle recovery and inflammation reduction.</p>
+                    </div>
+                    <div class="feature-card" onclick="showFeaturePage('nutrition')">
+                        <div class="feature-badge">AI</div>
+                        <div class="feature-icon"><i class="fas fa-dna"></i></div>
+                        <h3>DNA-Based Nutrition</h3>
+                        <p>Personalized meal plans based on your genetic profile and metabolic analysis.</p>
+                    </div>
+                    <div class="feature-card" onclick="showFeaturePage('access')">
+                        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                        <h3>Robotic Training</h3>
+                        <p>AI-powered training robots that provide perfect form correction and real-time feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Tracking Section -->
+        <section id="progress">
+            <div class="container">
+                <h2 class="section-title">YOUR PROGRESS</h2>
+                
+                <div class="progress-container">
+                    <div>
+                        <h3 style="color: var(--white); margin-bottom: 0.5rem;">Strength Progress</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--white); margin-bottom: 0.5rem;">Cardio Endurance</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--white); margin-bottom: 0.5rem;">Flexibility</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMI Calculator -->
+                <div class="bmi-calculator">
+                    <h3 style="color: var(--primary-green); margin-bottom: 2rem; text-align: center;">
+                        <i class="fas fa-calculator"></i> BMI CALCULATOR
+                    </h3>
+                    <div class="bmi-inputs">
+                        <div>
+                            <label style="color: var(--text-grey); display: block; margin-bottom: 0.5rem;">Height (cm)</label>
+                            <input type="range" id="heightSlider" min="120" max="220" value="170" 
+                                   style="width: 100%; accent-color: var(--primary-green);">
+                            <div id="heightValue" style="color: var(--primary-green); text-align: center; font-weight: bold; margin-top: 0.5rem;">170 cm</div>
+                        </div>
+                        <div>
+                            <label style="color: var(--text-grey); display: block; margin-bottom: 0.5rem;">Weight (kg)</label>
+                            <input type="range" id="weightSlider" min="40" max="150" value="70"
+                                   style="width: 100%; accent-color: var(--primary-green);">
+                            <div id="weightValue" style="color: var(--primary-green); text-align: center; font-weight: bold; margin-top: 0.5rem;">70 kg</div>
+                        </div>
+                    </div>
+                    <div class="bmi-result">
+                        <div class="result-value" id="bmiResult">24.2</div>
+                        <div id="bmiCategory" style="color: var(--primary-green); font-size: 1.2rem; font-weight: 600;">Healthy Weight</div>
+                    </div>
+                </div>
+
+                <!-- Achievement Badges -->
+                <div style="margin-top: 4rem;">
+                    <h3 style="color: var(--white); text-align: center; margin-bottom: 2rem;">ACHIEVEMENT BADGES</h3>
+                    <div class="badges-container">
+                        <div class="badge" data-tooltip="100 Workouts">
+                            <i class="fas fa-fire" style="color: var(--gold);"></i>
+                        </div>
+                        <div class="badge" data-tooltip="Strength Master">
+                            <i class="fas fa-dumbbell" style="color: var(--primary-green);"></i>
+                        </div>
+                        <div class="badge" data-tooltip="Cardio King">
+                            <i class="fas fa-running" style="color: var(--neon-blue);"></i>
+                        </div>
+                        <div class="badge" data-tooltip="Early Bird">
+                            <i class="fas fa-sun" style="color: var(--sunset-orange);"></i>
+                        </div>
+                        <div class="badge" data-tooltip="Consistency">
+                            <i class="fas fa-calendar-check" style="color: var(--hot-pink);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Plans (Enhanced) -->
+        <section id="plans" style="background: var(--gradient-bg);">
+            <div class="container">
+                <h2 class="section-title">ELITE MEMBERSHIPS</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="selectPlan('basic')">
+                        <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>NOVA</h3>
+                        <div style="font-size: 3rem; font-weight: 900; color: var(--primary-green); margin: 1.5rem 0;">$49<span style="font-size: 1rem; color: var(--text-grey);">/month</span></div>
+                        <ul style="text-align: left; color: var(--text-grey); list-style: none; margin: 2rem 0;">
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--primary-green); position: absolute; left: 0;"></i>
+                                24/7 Smart Access
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--primary-green); position: absolute; left: 0;"></i>
+                                AI Equipment
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--primary-green); position: absolute; left: 0;"></i>
+                                Basic VR Zones
+                            </li>
+                        </ul>
+                        <button class="cta-button" style="width: 100%;">SELECT NOVA</button>
+                    </div>
+                    
+                    <div class="feature-card" onclick="selectPlan('pro')" style="border: 2px solid var(--gold); transform: scale(1.05);">
+                        <div class="feature-badge" style="background: var(--gold); color: var(--black);">POPULAR</div>
+                        <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                        <h3>TITAN</h3>
+                        <div style="font-size: 3rem; font-weight: 900; color: var(--gold); margin: 1.5rem 0;">$99<span style="font-size: 1rem; color: var(--text-grey);">/month</span></div>
+                        <ul style="text-align: left; color: var(--text-grey); list-style: none; margin: 2rem 0;">
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--gold); position: absolute; left: 0;"></i>
+                                Everything in NOVA
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--gold); position: absolute; left: 0;"></i>
+                                Unlimited VR Training
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--gold); position: absolute; left: 0;"></i>
+                                Cryotherapy Sessions
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--gold); position: absolute; left: 0;"></i>
+                                DNA Nutrition Analysis
+                            </li>
+                        </ul>
+                        <button class="cta-button" style="width: 100%; background: var(--gradient-hot);">SELECT TITAN</button>
+                    </div>
+                    
+                    <div class="feature-card" onclick="selectPlan('elite')">
+                        <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                        <h3>OMEGA</h3>
+                        <div style="font-size: 3rem; font-weight: 900; color: var(--electric-purple); margin: 1.5rem 0;">$199<span style="font-size: 1rem; color: var(--text-grey);">/month</span></div>
+                        <ul style="text-align: left; color: var(--text-grey); list-style: none; margin: 2rem 0;">
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--electric-purple); position: absolute; left: 0;"></i>
+                                Everything in TITAN
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--electric-purple); position: absolute; left: 0;"></i>
+                                Robotic Personal Trainer
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--electric-purple); position: absolute; left: 0;"></i>
+                                Neural Training Sessions
+                            </li>
+                            <li style="padding: 0.5rem 0; position: relative; padding-left: 2rem;">
+                                <i class="fas fa-check" style="color: var(--electric-purple); position: absolute; left: 0;"></i>
+                                VIP Recovery Suite
+                            </li>
+                        </ul>
+                        <button class="cta-button" style="width: 100%; background: var(--gradient-accent);">SELECT OMEGA</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classes Section -->
+        <section id="classes">
+            <div class="container">
+                <h2 class="section-title">IMMERSIVE CLASSES</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-vr-cardboard"></i></div>
+                        <h3>VR Mountain Climb</h3>
+                        <p>Scale virtual Everest with real resistance training. 60 min intensity.</p>
+                        <div class="class-schedule" style="background: var(--sunset-orange); color: var(--black); padding: 0.5rem 1.5rem; border-radius: 25px; display: inline-block; margin-top: 1rem; font-weight: 600;">Mon/Wed/Fri 7PM</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-atom"></i></div>
+                        <h3>Zero Gravity Yoga</h3>
+                        <p>Anti-gravity suspension system for ultimate flexibility. 45 min session.</p>
+                        <div class="class-schedule" style="background: var(--neon-blue); color: var(--black); padding: 0.5rem 1.5rem; border-radius: 25px; display: inline-block; margin-top: 1rem; font-weight: 600;">Tue/Thu 6PM</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                        <h3>AI Combat Training</h3>
+                        <p>Spar with AI-powered robots for full-body workout. 50 min session.</p>
+                        <div class="class-schedule" style="background: var(--hot-pink); color: var(--black); padding: 0.5rem 1.5rem; border-radius: 25px; display: inline-block; margin-top: 1rem; font-weight: 600;">Sat 10AM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" style="background: var(--gradient-bg);">
+            <div class="container">
+                <h2 class="section-title">JOIN THE REVOLUTION</h2>
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <form class="contact-form" id="contactForm">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                            <div>
+                                <label style="color: var(--text-grey); display: block; margin-bottom: 0.5rem;">Full Name</label>
+                                <input type="text" placeholder="Enter your name" required style="width: 100%; padding: 1rem; background: var(--dark-grey); border: 2px solid var(--border-grey); border-radius: 12px; color: var(--white); font-size: 1rem; transition: all 0.3s ease;">
+                            </div>
+                            <div>
+                                <label style="color: var(--text-grey); display: block; margin-bottom: 0.5rem;">Email Address</label>
+                                <input type="email" placeholder="Enter your email" required style="width: 100%; padding: 1rem; background: var(--dark-grey); border: 2px solid var(--border-grey); border-radius: 12px; color: var(--white); font-size: 1rem; transition: all 0.3s ease;">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label style="color: var(--text-grey); display: block; margin-bottom: 0.5rem;">Your Fitness Goals</label>
+                            <textarea rows="6" placeholder="Tell us about your fitness journey and goals..." style="width: 100%; padding: 1rem; background: var(--dark-grey); border: 2px solid var(--border-grey); border-radius: 12px; color: var(--white); font-size: 1rem; transition: all 0.3s ease; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%; font-size: 1.3rem; padding: 1.5rem;">
+                            <i class="fas fa-rocket"></i> LAUNCH MY FITNESS JOURNEY
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="background: var(--black); padding: 4rem 0 2rem; border-top: 1px solid var(--border-grey);">
+            <div class="container">
+                <div class="features-grid">
+                    <div>
+                        <h3 style="color: var(--primary-green); margin-bottom: 1.5rem; font-size: 1.5rem;">FITFORGE</h3>
+                        <p style="color: var(--text-grey); line-height: 1.8;">Redefining fitness through technology, innovation, and human potential. Join the revolution.</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-green); margin-bottom: 1.5rem; font-size: 1.5rem;">QUICK LINKS</h3>
+                        <p><a href="#home" onclick="showMainPage()" style="color: var(--text-grey); text-decoration: none; display: block; margin-bottom: 0.8rem; transition: color 0.3s;">Home</a></p>
+                        <p><a href="#features" onclick="showMainPage()" style="color: var(--text-grey); text-decoration: none; display: block; margin-bottom: 0.8rem; transition: color 0.3s;">Features</a></p>
+                        <p><a href="#plans" onclick="showMainPage()" style="color: var(--text-grey); text-decoration: none; display: block; margin-bottom: 0.8rem; transition: color 0.3s;">Memberships</a></p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-green); margin-bottom: 1.5rem; font-size: 1.5rem;">CONTACT</h3>
+                        <p style="color: var(--text-grey); margin-bottom: 0.8rem;"><i class="fas fa-phone" style="color: var(--primary-green); margin-right: 0.5rem;"></i>+1 (555) 888-FIT</p>
+                        <p style="color: var(--text-grey); margin-bottom: 0.8rem;"><i class="fas fa-envelope" style="color: var(--primary-green); margin-right: 0.5rem;"></i>future@fitforge.com</p>
+                        <p style="color: var(--text-grey); margin-bottom: 0.8rem;"><i class="fas fa-map-marker-alt" style="color: var(--primary-green); margin-right: 0.5rem;"></i>888 Innovation Blvd</p>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--primary-green); margin-bottom: 1.5rem; font-size: 1.5rem;">FOLLOW THE REVOLUTION</h3>
+                        <div style="display: flex; gap: 1.5rem; margin-top: 1.5rem;">
+                            <i class="fab fa-instagram" style="font-size: 2rem; color: var(--hot-pink); cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.2) rotate(10deg)'" onmouseout="this.style.transform='scale(1) rotate(0deg)'"></i>
+                            <i class="fab fa-youtube" style="font-size: 2rem; color: var(--sunset-orange); cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.2) rotate(-10deg)'" onmouseout="this.style.transform='scale(1) rotate(0deg)'"></i>
+                            <i class="fab fa-tiktok" style="font-size: 2rem; color: var(--white); cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"></i>
+                            <i class="fab fa-discord" style="font-size: 2rem; color: var(--neon-blue); cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.2) rotate(10deg)'" onmouseout="this.style.transform='scale(1) rotate(0deg)'"></i>
+                        </div>
+                    </div>
+                </div>
+                <div style="border-top: 1px solid var(--border-grey); padding-top: 2rem; margin-top: 3rem; text-align: center;">
+                    <p style="color: var(--text-grey);">&copy; 2025 FITFORGE. The Future of Fitness is Here.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Feature Detail Pages -->
+    <div id="featureDetail" style="display: none;">
+        <section class="feature-detail" id="featureContent">
+            <!-- Dynamic content will be inserted here -->
+        </section>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
